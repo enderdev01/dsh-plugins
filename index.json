@@ -65,6 +65,9 @@
       "icon": "https://raw.githubusercontent.com/enderdev01/dsh-plugins/main/icons/dsh-nan-plan.svg",
       "author": "anthoniriv",
       "homepage": "https://www.npmjs.com/package/dsh-nan-plan",
+      "repository": {
+        "url": "https://github.com/enderdev01/dsh-nan-plan"
+      },
       "metadata": {
         "category": "usage",
         "keywords": [

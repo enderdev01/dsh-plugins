@@ -10,24 +10,42 @@
     },
     "categories": {
       "usage": {
-        "title": { "en": "Usage & cost", "es": "Uso y coste" }
+        "title": {
+          "en": "Usage & cost",
+          "es": "Uso y coste"
+        }
       },
       "ui": {
-        "title": { "en": "Interface", "es": "Interfaz" }
+        "title": {
+          "en": "Interface",
+          "es": "Interfaz"
+        }
       },
       "tools": {
-        "title": { "en": "Agent tools", "es": "Herramientas del agente" }
+        "title": {
+          "en": "Agent tools",
+          "es": "Herramientas del agente"
+        }
       },
       "integrations": {
-        "title": { "en": "Integrations", "es": "Integraciones" }
+        "title": {
+          "en": "Integrations",
+          "es": "Integraciones"
+        }
       }
     },
     "labels": {
       "community": {
-        "title": { "en": "Community", "es": "Comunidad" }
+        "title": {
+          "en": "Community",
+          "es": "Comunidad"
+        }
       },
       "official": {
-        "title": { "en": "Official", "es": "Oficial" }
+        "title": {
+          "en": "Official",
+          "es": "Oficial"
+        }
       }
     }
   },
@@ -47,8 +65,20 @@
       "homepage": "https://www.npmjs.com/package/dsh-nan-plan",
       "metadata": {
         "category": "usage",
-        "keywords": ["nan", "nan.builders", "quota", "tokens", "plan", "usage"],
-        "labels": ["community"]
+        "keywords": [
+          "nan",
+          "nan.builders",
+          "quota",
+          "tokens",
+          "plan",
+          "usage"
+        ],
+        "labels": [
+          "community"
+        ]
+      },
+      "repository": {
+        "url": "https://github.com/enderdev01/dsh-nan-plan"
       }
     }
   ]
