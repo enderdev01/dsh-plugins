@@ -4,11 +4,11 @@
  * from the Plugins → Discover tab.
  *
  * Display metadata lives in `plugins.json`; versions, publish timestamps and
- * the icon URLs come from the npm registry, so the published index can never
- * point at a version that does not exist.
+ * the icon URLs come from the npm registry, so the index lists what actually
+ * exists.
  *
- *   node scripts/build-index.mjs           # rewrite index.json
- *   node scripts/build-index.mjs --check   # exit 1 when index.json is stale
+ *   node scripts/build-index.mjs           # rewrite index.json (hits the registry)
+ *   node scripts/build-index.mjs --check   # validate the committed file (offline)
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -22,6 +22,33 @@ const CHECK = process.argv.includes('--check')
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const source = JSON.parse(readFileSync(join(root, 'plugins.json'), 'utf8'))
+const target = join(root, 'index.json')
+
+/**
+ * Validate what is committed without touching the network.
+ *
+ * A rebuild-and-compare check goes red whenever someone publishes to the
+ * registry between the build and CI: the committed index names yesterday's
+ * versions while a fresh build names today's. Freshness is the refresh
+ * workflow's job; this check owns structure and parity with `plugins.json`.
+ */
+function check() {
+  const current = parseMarketIndex(JSON.parse(readFileSync(target, 'utf8')), INDEX_URL)
+  const declared = source.plugins.map((entry) => entry.name)
+  const listed = current.plugins.map((entry) => entry.name)
+
+  const missing = declared.filter((name) => !listed.includes(name))
+  const unknown = listed.filter((name) => !declared.includes(name))
+  if (missing.length > 0 || unknown.length > 0) {
+    console.error('index.json does not match plugins.json')
+    if (missing.length > 0) console.error(`  missing from index.json: ${missing.join(', ')}`)
+    if (unknown.length > 0) console.error(`  not declared in plugins.json: ${unknown.join(', ')}`)
+    console.error('run `npm run build` and commit the result.')
+    process.exit(1)
+  }
+
+  console.log(`index.json is valid: ${current.plugins.length} plugin(s)`)
+}
 
 async function registryDocument(name) {
   // The full document, not the abbreviated `application/vnd.npm.install-v1+json`
@@ -68,33 +95,26 @@ function pluginEntry(entry, document) {
   return out
 }
 
-const documents = await Promise.all(source.plugins.map((entry) => registryDocument(entry.name)))
-const draft = {
-  format: 1,
-  title: source.index.title,
-  description: source.index.description,
-  metadata: {
-    categories: source.index.categories,
-    labels: source.index.labels,
-    sortKeys: source.index.sortKeys ?? {},
-  },
-  plugins: source.plugins.map((entry, position) => pluginEntry(entry, documents[position])),
-}
-
-// The validator is the same code the Harness runs, so a successful parse here is
-// the strongest guarantee available without installing the index into DSH.
-const parsed = parseMarketIndex(draft, INDEX_URL)
-const next = `${JSON.stringify(parsed, null, 2)}\n`
-const target = join(root, 'index.json')
-
-if (CHECK) {
-  const current = readFileSync(target, 'utf8')
-  if (current !== next) {
-    console.error('index.json is stale: run `npm run build` and commit the result.')
-    process.exit(1)
+async function build() {
+  const documents = await Promise.all(source.plugins.map((entry) => registryDocument(entry.name)))
+  const draft = {
+    format: 1,
+    title: source.index.title,
+    description: source.index.description,
+    metadata: {
+      categories: source.index.categories,
+      labels: source.index.labels,
+      sortKeys: source.index.sortKeys ?? {},
+    },
+    plugins: source.plugins.map((entry, position) => pluginEntry(entry, documents[position])),
   }
-  console.log('index.json is up to date')
-} else {
-  writeFileSync(target, next)
+
+  // The validator is the same code the Harness runs, so a successful parse here
+  // is the strongest guarantee available without installing the index into DSH.
+  const parsed = parseMarketIndex(draft, INDEX_URL)
+  writeFileSync(target, `${JSON.stringify(parsed, null, 2)}\n`)
   console.log(`index.json written: ${parsed.plugins.length} plugin(s)`)
 }
+
+if (CHECK) check()
+else await build()
