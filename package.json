@@ -1,0 +1,13 @@
+{
+  "name": "dsh-plugins-index",
+  "private": true,
+  "type": "module",
+  "description": "Community plugin index (market format 1) for DeepSeek Harness",
+  "scripts": {
+    "build": "node scripts/build-index.mjs",
+    "check": "node scripts/build-index.mjs --check"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.2.1-alpha.4"
+  }
+}

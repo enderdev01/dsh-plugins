@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "title": {
+    "en": "DSH Community Plugins",
+    "es": "Plugins de la comunidad DSH"
+  },
+  "description": {
+    "en": "A community index of plugins for DeepSeek Harness: usage meters, UI additions, agent tools and integrations.",
+    "es": "Índice comunitario de plugins para DeepSeek Harness: medidores de uso, añadidos de interfaz, herramientas del agente e integraciones."
+  },
+  "metadata": {
+    "categories": {
+      "usage": {
+        "title": {
+          "en": "Usage & cost",
+          "es": "Uso y coste"
+        }
+      },
+      "ui": {
+        "title": {
+          "en": "Interface",
+          "es": "Interfaz"
+        }
+      },
+      "tools": {
+        "title": {
+          "en": "Agent tools",
+          "es": "Herramientas del agente"
+        }
+      },
+      "integrations": {
+        "title": {
+          "en": "Integrations",
+          "es": "Integraciones"
+        }
+      }
+    },
+    "labels": {
+      "community": {
+        "title": {
+          "en": "Community",
+          "es": "Comunidad"
+        }
+      },
+      "official": {
+        "title": {
+          "en": "Official",
+          "es": "Oficial"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-nan-plan",
+      "title": {
+        "en": "NaN plan",
+        "es": "Plan NaN"
+      },
+      "description": {
+        "en": "Shows how many tokens of your NaN inference plan are left this period, under the chat composer.",
+        "es": "Muestra cuántos tokens te quedan del plan de inferencia NaN en el periodo actual, bajo el compositor."
+      },
+      "icon": "https://raw.githubusercontent.com/enderdev01/dsh-plugins/main/icons/dsh-nan-plan.svg",
+      "author": "anthoniriv",
+      "homepage": "https://www.npmjs.com/package/dsh-nan-plan",
+      "metadata": {
+        "category": "usage",
+        "keywords": [
+          "nan",
+          "nan.builders",
+          "quota",
+          "tokens",
+          "plan",
+          "usage"
+        ],
+        "labels": [
+          "community"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1793809703,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}
