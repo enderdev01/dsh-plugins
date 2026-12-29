@@ -80,6 +80,38 @@
       "repository": {
         "url": "https://github.com/enderdev01/dsh-nan-plan"
       }
+    },
+    {
+      "name": "@beacon-ai-labs/dsh-explore",
+      "title": {
+        "en": "DSH Explore",
+        "es": "DSH Explore",
+        "zh": "DSH Explore"
+      },
+      "description": {
+        "en": "Find interactive AI projects in chat, try them in the sidebar and draft a remix prompt with credit to the original creator on supported projects.",
+        "es": "Busca proyectos interactivos en el chat, pruébalos en el panel lateral y, cuando sea posible, prepara una adaptación con crédito al autor.",
+        "zh": "在对话里找灵感，在侧栏试玩互动作品，支持改编的项目可生成注明原作的提示词草稿。"
+      },
+      "icon": "https://raw.githubusercontent.com/beacon-ai-labs/dsh-explore/main/icon.svg",
+      "author": "Beacon AI Labs",
+      "homepage": "https://dshapp.ai/",
+      "repository": {
+        "url": "https://github.com/beacon-ai-labs/dsh-explore"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "creative coding",
+          "interactive gallery",
+          "3D",
+          "visualization",
+          "remix"
+        ],
+        "labels": [
+          "community"
+        ]
+      }
     }
   ]
 }
